@@ -1,0 +1,47 @@
+name: "launchpad_template_rails"
+
+services:
+  rails-app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+
+    volumes:
+    - ../..:/workspaces:cached
+
+    # Overrides default command so things don't shut down after the process ends.
+    command: sleep infinity
+
+    # Uncomment the next line to use a non-root user for all processes.
+    # user: vscode
+
+    # Use "forwardPorts" in **devcontainer.json** to forward an app port locally.
+    # (Adding the "ports" property to this file will not forward from a Codespace.)
+    ports:
+    - "3000:3000"  # ターミナルから立ち上げたときも、Mac のブラウザで localhost:3000 を開けるようにする
+    depends_on:
+    - postgres
+    - valkey
+
+  postgres:
+    image: postgres:18  # 本番と同じ版
+    restart: unless-stopped
+    networks:
+    - default
+    volumes:
+    - postgres-data:/var/lib/postgresql
+    environment:
+        POSTGRES_USER: launchpad_template_rails  # 本番と同じユーザー名
+        POSTGRES_PASSWORD: postgres  # 開発用。Mac の中でしか使わない
+
+  valkey:
+    image: valkey/valkey:9  # 本番と同じキャッシュ
+    restart: unless-stopped
+    networks:
+    - default
+    volumes:
+    - valkey-data:/data
+
+volumes:
+  postgres-data:
+  valkey-data:

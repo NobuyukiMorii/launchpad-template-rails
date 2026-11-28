@@ -4,7 +4,7 @@ default: &default
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   host: <%= ENV["DB_HOST"] %>
-  username: <%= ENV.fetch("DB_USER") { "launchpad_template_rails" } %>
+  username: launchpad_template_rails
   password: <%= ENV["DB_PASSWORD"] %>
 
 development:
