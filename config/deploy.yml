@@ -72,7 +72,7 @@ aliases:
 # Use a persistent storage volume for sqlite database files and local Active Storage files.
 # Recommended to change this to a mounted volume path that is backed up off server.
 volumes:
-  - "launchpad_template_rails_storage:/rails/storage"
+  - "launchpad_template_rails_storage:/rails/storage"  # SQLite は使わない。アップロードされたファイルの置き場
 
 
 # Bridge fingerprinted assets, like JS and CSS, between versions to avoid
