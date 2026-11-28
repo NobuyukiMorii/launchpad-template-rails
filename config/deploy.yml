@@ -83,6 +83,7 @@ asset_path: /rails/public/assets
 # Configure the image builder.
 builder:
   arch: arm64  # サーバー（t4g）も Mac も ARM
+  driver: docker  # Docker Desktop に最初からある作業場で作る
 
   # # Build image via remote server (useful for faster amd64 builds on arm64 computers)
   # remote: ssh://docker@docker-builder-server
