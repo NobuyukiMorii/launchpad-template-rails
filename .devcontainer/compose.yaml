@@ -8,9 +8,16 @@ services:
 
     volumes:
     - ../..:/workspaces:cached
+    - gem-data:/home/vscode/.local/share/mise/installs/ruby/3.4.2/lib/ruby/gems/3.4.0  # 入れた gem を、コンテナを消しても残す
 
-    # Overrides default command so things don't shut down after the process ends.
-    command: sleep infinity
+    working_dir: /workspaces/launchpad-template-rails
+    command: bin/setup  # 部品を入れて DB を準備し、そのまま Rails を動かす（ログは Docker Desktop で見る）
+    environment:
+      PATH: /home/vscode/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin  # mise で入った Ruby を使う
+      BINDING: 0.0.0.0  # Mac のブラウザから届くようにする
+      DB_HOST: postgres
+      DB_PASSWORD: postgres
+      CACHE_URL: redis://valkey:6379/0
 
     # Uncomment the next line to use a non-root user for all processes.
     # user: vscode
@@ -18,7 +25,7 @@ services:
     # Use "forwardPorts" in **devcontainer.json** to forward an app port locally.
     # (Adding the "ports" property to this file will not forward from a Codespace.)
     ports:
-    - "3000:3000"  # ターミナルから立ち上げたときも、Mac のブラウザで localhost:3000 を開けるようにする
+    - "3000:3000"  # Mac のブラウザで localhost:3000 を開く
     depends_on:
     - postgres
     - valkey
@@ -33,6 +40,8 @@ services:
     environment:
         POSTGRES_USER: launchpad_template_rails  # 本番と同じユーザー名
         POSTGRES_PASSWORD: postgres  # 開発用。Mac の中でしか使わない
+    ports:
+    - "127.0.0.1:5432:5432"  # Mac の DB の道具（TablePlus など）からつなぐ
 
   valkey:
     image: valkey/valkey:9  # 本番と同じキャッシュ
@@ -43,5 +52,6 @@ services:
     - valkey-data:/data
 
 volumes:
+  gem-data:
   postgres-data:
   valkey-data:
