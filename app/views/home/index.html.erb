@@ -1,3 +1,5 @@
 <h1>launchpad-template-rails</h1>
 <p>launchpad の試し。Kamal で載せた Rails が動いています。</p>
 <p>サーバーの時刻：<%= @server_time %></p>
+<p>DB の版（PostgreSQL）：<%= @database_version %></p>
+<p>このページを開いた回数（Valkey に記録）：<%= @visit_count || "記録なし" %></p>

@@ -23,14 +23,16 @@ test:
 
 # Store production database in the storage/ directory, which by default
 # is mounted as a persistent Docker volume in config/deploy.yml.
+# 本番：メインの DB は PostgreSQL（Kamal の付属品）。ジョブの順番待ちと WebSocket は SQLite のまま
 production:
   primary:
-    <<: *default
-    database: storage/production.sqlite3
-  cache:
-    <<: *default
-    database: storage/production_cache.sqlite3
-    migrations_paths: db/cache_migrate
+    adapter: postgresql
+    encoding: unicode
+    pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+    host: <%= ENV["DB_HOST"] %>
+    username: launchpad_template_rails
+    password: <%= ENV["DB_PASSWORD"] %>
+    database: launchpad_template_rails_production
   queue:
     <<: *default
     database: storage/production_queue.sqlite3

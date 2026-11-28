@@ -36,6 +36,7 @@ registry:
 env:
   secret:
     - RAILS_MASTER_KEY
+    - DB_PASSWORD
   clear:
     # Run the Solid Queue Supervisor inside the web server's Puma process to do jobs.
     # When you start using multiple servers, you should split out job processing to a dedicated machine.
@@ -43,6 +44,10 @@ env:
 
     # HTTPS を使わない間は、HTTPS への転送と HTTPS 前提の扱いを止める
     RAILS_FORCE_SSL: false
+
+    # 付属品の居場所。同じサーバーの kamal ネットワークの中で、コンテナの名前で届く
+    DB_HOST: launchpad_template_rails-postgres
+    CACHE_URL: redis://launchpad_template_rails-valkey:6379/0  # キャッシュの置き場。今は Valkey（Redis と同じつなぎ方なので redis:// で書く）
 
     # Set number of processes dedicated to Solid Queue (default: 1)
     # JOB_CONCURRENCY: 3
@@ -96,26 +101,25 @@ ssh:
   user: ubuntu
   keys: [ "~/.ssh/launchpad" ]
 
-# Use accessory services (secrets come from .kamal/secrets).
-# accessories:
-#   db:
-#     image: mysql:8.0
-#     host: 192.168.0.2
-#     # Change to 3306 to expose port to the world instead of just local network.
-#     port: "127.0.0.1:3306:3306"
-#     env:
-#       clear:
-#         MYSQL_ROOT_HOST: '%'
-#       secret:
-#         - MYSQL_ROOT_PASSWORD
-#     files:
-#       - config/mysql/production.cnf:/etc/mysql/my.cnf
-#       - db/production.sql:/docker-entrypoint-initdb.d/setup.sql
-#     directories:
-#       - data:/var/lib/mysql
-#   redis:
-#     image: redis:7.0
-#     host: 192.168.0.2
-#     port: 6379
-#     directories:
-#       - data:/data
+# ---------------------------------
+# 付属品（accessories）：アプリと一緒に同じサーバーで動かす PostgreSQL と Valkey（Redis 互換のキャッシュ）
+# port を書かないので、サーバーの外には開かない（kamal ネットワークの中からだけ届く）
+# ---------------------------------
+accessories:
+  postgres:
+    image: postgres:18
+    host: <%= shared_parameter.call("server_ip") %>
+    env:
+      clear:
+        POSTGRES_DB: launchpad_template_rails_production
+        POSTGRES_USER: launchpad_template_rails
+      secret:
+        - POSTGRES_PASSWORD
+    # データはサーバーのディスクに置き、コンテナを作り直しても消えないようにする
+    directories:
+      - data:/var/lib/postgresql
+  valkey:
+    image: valkey/valkey:9
+    host: <%= shared_parameter.call("server_ip") %>
+    directories:
+      - data:/data

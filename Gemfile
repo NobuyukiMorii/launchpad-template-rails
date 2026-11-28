@@ -6,6 +6,12 @@ gem "rails", "~> 8.0.2"
 gem "propshaft"
 # Use sqlite3 as the database for Active Record
 gem "sqlite3", ">= 2.1"
+
+# 本番のメインの DB は PostgreSQL（pg は PostgreSQL につなぐ部品）
+gem "pg", "~> 1.1"
+
+# 本番のキャッシュは Valkey（Redis 互換なので redis の部品でつなぐ）
+gem "redis", ">= 4.0"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
@@ -21,8 +27,7 @@ gem "stimulus-rails"
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
-# Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
-gem "solid_cache"
+# Use the database-backed adapters for Active Job and Action Cable（Rails.cache は Valkey）
 gem "solid_queue"
 gem "solid_cable"
 
