@@ -98,7 +98,6 @@ accessories:
     host: <%= shared_parameter.call("server_ip") %>
     env:
       clear:
-        POSTGRES_DB: launchpad_template_rails_production
         POSTGRES_USER: launchpad_template_rails
       secret:
         - POSTGRES_PASSWORD

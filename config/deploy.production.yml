@@ -8,6 +8,7 @@ proxy:
 
 env:
   clear:
+    RAILS_ENV: production  # Rails の設定 config/environments/production.rb で動かす
     DB_HOST: launchpad_template_rails-postgres
     CACHE_URL: redis://launchpad_template_rails-valkey:6379/0  # Valkey は Redis と同じつなぎ方
 
@@ -16,4 +17,7 @@ volumes:
 
 accessories:
   postgres:
+    env:
+      clear:
+        POSTGRES_DB: launchpad_template_rails_production
     port: "127.0.0.1:5432:5432"  # サーバー自身からだけ届く。Mac の DB の道具は SSH を通してつなぐ
