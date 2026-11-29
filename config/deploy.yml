@@ -41,6 +41,7 @@ env:
   secret:
     - RAILS_MASTER_KEY
     - DB_PASSWORD
+    - CACHE_PASSWORD
     - ORIGIN_SECRET  # CloudFront を通った通信かを確かめる合言葉
   clear:
     # Run the Solid Queue Supervisor inside the web server's Puma process to do jobs.
@@ -106,5 +107,10 @@ accessories:
   valkey:
     image: valkey/valkey:9
     host: <%= shared_parameter.call("server_ip") %>
+    env:
+      secret:
+        - VALKEY_PASSWORD
+    # パスワードを付けて起動する（$VALKEY_PASSWORD をサーバー側ではなく箱の中で読むよう、'' で囲む）
+    cmd: sh -c 'exec valkey-server --requirepass "$VALKEY_PASSWORD"'
     directories:
       - data:/data

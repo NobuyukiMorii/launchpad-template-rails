@@ -48,7 +48,7 @@ Rails.application.configure do
 
   # Replace the default in-process memory cache store with a durable alternative.
   # キャッシュは Valkey（Redis 互換）に置く
-  config.cache_store = :redis_cache_store, { url: ENV["CACHE_URL"] }
+  config.cache_store = :redis_cache_store, { url: ENV["CACHE_URL"], password: ENV["CACHE_PASSWORD"] }
 
   # Replace the default in-process and non-durable queuing backend for Active Job.
   config.active_job.queue_adapter = :solid_queue
