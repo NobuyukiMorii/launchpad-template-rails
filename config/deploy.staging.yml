@@ -1,0 +1,19 @@
+# テスト環境。deploy.yml に重ねて、テスト環境だけの所を足す（bin/kamal deploy -d staging）
+
+# コンテナの名前。DB とキャッシュの箱も launchpad_template_rails_staging-postgres などの名前になる
+service: launchpad_template_rails_staging
+
+proxy:
+  host: staging.diaryhunt.com  # この名前で届いた通信だけを、このアプリへ渡す
+
+env:
+  clear:
+    DB_HOST: launchpad_template_rails_staging-postgres
+    CACHE_URL: redis://launchpad_template_rails_staging-valkey:6379/0  # Valkey は Redis と同じつなぎ方
+
+volumes:
+  - "launchpad_template_rails_staging_storage:/rails/storage"  # アップロードされたファイルの置き場
+
+accessories:
+  postgres:
+    port: "127.0.0.1:5433:5432"  # 5432 は本番が使っているので 5433。Mac の DB の道具は SSH を通してつなぐ

@@ -1,0 +1,19 @@
+# 本番。deploy.yml に重ねて、本番だけの所を足す（bin/kamal deploy -d production）
+
+# コンテナの名前。DB とキャッシュの箱も launchpad_template_rails-postgres などの名前になる
+service: launchpad_template_rails
+
+proxy:
+  host: diaryhunt.com  # この名前で届いた通信だけを、このアプリへ渡す
+
+env:
+  clear:
+    DB_HOST: launchpad_template_rails-postgres
+    CACHE_URL: redis://launchpad_template_rails-valkey:6379/0  # Valkey は Redis と同じつなぎ方
+
+volumes:
+  - "launchpad_template_rails_storage:/rails/storage"  # アップロードされたファイルの置き場
+
+accessories:
+  postgres:
+    port: "127.0.0.1:5432:5432"  # サーバー自身からだけ届く。Mac の DB の道具は SSH を通してつなぐ
