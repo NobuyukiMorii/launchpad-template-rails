@@ -9,6 +9,7 @@ proxy:
 env:
   clear:
     RAILS_ENV: staging  # Rails の設定 config/environments/staging.rb で動かす
+    CDN_HOST: cdn-staging.diaryhunt.com  # 公開ファイルを配る CDN のドメイン
     APP_HOST: staging.diaryhunt.com  # メールの中のリンクに使うドメイン
     DB_HOST: launchpad_template_rails_staging-postgres
     CACHE_URL: redis://launchpad_template_rails_staging-valkey:6379/0  # Valkey は Redis と同じつなぎ方
