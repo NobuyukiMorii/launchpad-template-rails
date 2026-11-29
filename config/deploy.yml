@@ -11,7 +11,7 @@ image: launchpad-template-rails  # ECR の置き場の名前
 # Deploy to these servers.
 servers:
   web:
-    - <%= shared_parameter.call("server_ip") %>  # launchpad の相乗りサーバー
+    - <%= shared_parameter.call("server_instance_id") %>  # launchpad の相乗りサーバー（IP ではなくサーバーの ID）
   # job:
   #   hosts:
   #     - 192.168.0.1
@@ -90,12 +90,14 @@ builder:
 ssh:
   user: ubuntu  # Ubuntu の AMI は root で入れない
   keys: [ "~/.ssh/launchpad" ]
+  # 22番には直接つながず、AWS の Session Manager が作る通り道を使う（%h にサーバーの ID、%p に 22 が入る）
+  proxy_command: "aws ssm start-session --target %h --document-name AWS-StartSSHSession --parameters portNumber=%p --region ap-northeast-1"
 
 # Use accessory services (secrets come from .kamal/secrets).
 accessories:
   postgres:
     image: postgres:18
-    host: <%= shared_parameter.call("server_ip") %>
+    host: <%= shared_parameter.call("server_instance_id") %>
     env:
       clear:
         POSTGRES_USER: launchpad_template_rails
@@ -105,7 +107,7 @@ accessories:
       - data:/var/lib/postgresql  # データはサーバーのディスクに置き、作り直しても残す
   valkey:
     image: valkey/valkey:9
-    host: <%= shared_parameter.call("server_ip") %>
+    host: <%= shared_parameter.call("server_instance_id") %>
     env:
       secret:
         - VALKEY_PASSWORD
