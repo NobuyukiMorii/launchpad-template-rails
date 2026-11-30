@@ -8,7 +8,7 @@ services:
 
     volumes:
     - ../..:/workspaces:cached
-    - gem-data:/home/vscode/.local/share/mise/installs/ruby/3.4.13/lib/ruby/gems/3.4.0  # 入れた gem を、コンテナを消しても残す
+    - gem-data:/home/vscode/.local/share/mise/installs/ruby/4.0.10/lib/ruby/gems/4.0.0  # 入れた gem を、コンテナを消しても残す
 
     working_dir: /workspaces/launchpad-template-rails
     command: bin/setup  # 部品を入れて DB を準備し、そのまま Rails を動かす（ログは Docker Desktop で見る）
