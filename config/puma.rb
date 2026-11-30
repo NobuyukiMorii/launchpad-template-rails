@@ -35,6 +35,9 @@ plugin :tmp_restart
 
 # Run the Solid Queue supervisor inside of Puma for single-server deployments
 plugin :solid_queue if ENV["SOLID_QUEUE_IN_PUMA"]
+# 裏の仕事の係を別のプロセスにせず、Puma の中で一緒に動かす（Rails を1つ読み込むだけで済み、メモリが約半分になる）
+# 重い裏の仕事が増えたら、この行を消せば係が別のプロセスに戻る
+solid_queue_mode :async if ENV["SOLID_QUEUE_IN_PUMA"]
 
 # Specify the PID file. Defaults to tmp/pids/server.pid in development.
 # In other environments, only set the PID file if requested.

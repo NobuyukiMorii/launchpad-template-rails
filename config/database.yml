@@ -2,7 +2,8 @@
 default: &default
   adapter: postgresql
   encoding: unicode
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  # 1つのプロセスで同時に使う接続の数。API に答える手（3）と、同じプロセスで動く裏の仕事の係（見張り・配る・決まった時間・こなす3）の分に、余裕を足す
+  pool: 10
   host: <%= ENV["DB_HOST"] %>
   username: launchpad_template_rails
   password: <%= ENV["DB_PASSWORD"] %>
