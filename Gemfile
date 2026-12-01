@@ -2,8 +2,6 @@ source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.4"
-# The modern asset pipeline for Rails [https://github.com/rails/propshaft]
-gem "propshaft"
 # DB は PostgreSQL（pg は PostgreSQL につなぐ部品）
 gem "pg", "~> 1.1"
 
@@ -11,12 +9,6 @@ gem "pg", "~> 1.1"
 gem "redis", ">= 4.0"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
-# Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
-gem "importmap-rails"
-# Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
-gem "turbo-rails"
-# Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
-gem "stimulus-rails"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
@@ -58,12 +50,9 @@ group :development, :test do
 end
 
 group :development do
-  # Use console on exceptions pages [https://github.com/rails/web-console]
-  gem "web-console"
-
   # 開発で送ったメールを、外には出さずにブラウザで見る（localhost:3000/letter_opener）
   gem "letter_opener_web"
 end
 
-# json 3 系は quirks_mode を受け付けず assets:precompile が失敗するため 2 系に留める
+# json は 2 系に留める（3 系は、画面の部品があった頃に assets:precompile が失敗したため止めていた。今は上げる理由が無いので、サポート期間の中はこのまま）
 gem "json", "~> 2.10"

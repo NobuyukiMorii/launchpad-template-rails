@@ -38,5 +38,8 @@ module LaunchpadTemplateRails
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # API サーバーとして動かす（画面用の cookie・セッション・CSRF などを外し、JSON を返すのに要るものだけにする）
+    config.api_only = true
   end
 end

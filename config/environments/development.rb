@@ -42,6 +42,10 @@ Rails.application.configure do
 
   # 送ったメールは外に出さず、localhost:3000/letter_opener で見る
   config.action_mailer.delivery_method = :letter_opener_web
+  # メールを見る画面（letter_opener_web）は、API モードで外した cookie とセッションを使うので、開発のときだけ足す
+  config.middleware.use ActionDispatch::Cookies
+  config.middleware.use ActionDispatch::Session::CookieStore
+  config.middleware.use ActionDispatch::Flash
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
@@ -60,9 +64,6 @@ Rails.application.configure do
 
   # Highlight code that triggered redirect in logs.
   config.action_dispatch.verbose_redirect_logs = true
-
-  # Suppress logger output for asset requests.
-  config.assets.quiet = true
 
   # Raises error for missing translations.
   # config.i18n.raise_on_missing_translations = true
