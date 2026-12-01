@@ -93,7 +93,7 @@ ssh:
 # Use accessory services (secrets come from .kamal/secrets).
 accessories:
   postgres:
-    image: postgres:18
+    image: postgres:19  # 大きな版だけ書く。19.x の修正版は、入れ替えのたびに入る
     host: <%= shared_parameter.call("server_instance_id") %>
     env:
       clear:

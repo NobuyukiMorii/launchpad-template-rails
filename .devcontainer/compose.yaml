@@ -31,7 +31,7 @@ services:
     - valkey
 
   postgres:
-    image: postgres:18  # 本番と同じ版
+    image: postgres:19  # 本番と同じ版
     restart: unless-stopped
     networks:
     - default
