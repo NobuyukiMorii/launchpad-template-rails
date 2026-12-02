@@ -66,4 +66,4 @@ group :development do
 end
 
 # json 3 系は quirks_mode を受け付けず assets:precompile が失敗するため 2 系に留める
-gem "json", "~> 2.10"
+gem "json", "~> 3.2"
