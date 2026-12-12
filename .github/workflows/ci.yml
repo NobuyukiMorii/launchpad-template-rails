@@ -37,3 +37,13 @@ jobs:
       - name: Lint code for consistent style
         run: bin/rubocop -f github
 
+  # main に入ったら、テストが全部通ったあとに本番へデプロイする（手順は launchpad の deploy.yml にまとめてある）
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [ scan_ruby, lint ]
+    permissions:
+      id-token: write  # AWS に渡す ID トークン（OIDC）をもらうため
+      contents: read
+    uses: NobuyukiMorii/launchpad/.github/workflows/deploy.yml@main
+    with:
+      aws_role_arn: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
