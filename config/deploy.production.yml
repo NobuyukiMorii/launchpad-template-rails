@@ -4,7 +4,10 @@
 service: launchpad_template_rails
 
 proxy:
-  host: diaryhunt.com  # この名前で届いた通信だけを、このアプリへ渡す
+  # この名前で届いた通信だけを、このアプリへ渡す。API の名前は api.〜。diaryhunt.com は画面のアプリができたら外す
+  hosts:
+    - diaryhunt.com
+    - api.diaryhunt.com
 
 env:
   clear:
