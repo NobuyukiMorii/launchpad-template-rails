@@ -55,4 +55,4 @@ group :development do
 end
 
 # json は 2 系に留める（3 系は、画面の部品があった頃に assets:precompile が失敗したため止めていた。今は上げる理由が無いので、サポート期間の中はこのまま）
-gem "json", "~> 2.10"
+gem "json", "~> 3.2"
