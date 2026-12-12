@@ -3,7 +3,7 @@ source "https://rubygems.org"
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.4"
 # DB は PostgreSQL（pg は PostgreSQL につなぐ部品）
-gem "pg", "~> 1.1"
+gem "pg", "~> 1.7"
 
 # 本番のキャッシュは Valkey（Redis 互換なので redis の部品でつなぐ）
 gem "redis", ">= 4.0"
