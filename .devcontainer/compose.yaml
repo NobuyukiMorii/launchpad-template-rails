@@ -1,7 +1,7 @@
 name: "launchpad_template_rails"
 
 services:
-  rails-app:
+  app:  # アプリ本体の箱。lpad dev はどのアプリでもこの名前で扱う
     build:
       context: ..
       dockerfile: .devcontainer/Dockerfile
